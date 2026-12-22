@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Adaptive UI For Complex Research</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Sticky Search & Topic Filter Bar -->
+  <header class="site-header">
+    <div class="wrap">
+      <form class="search-form" id="search-form" role="search">
+        <input
+          id="search-input"
+          type="search"
+          autocomplete="off"
+          list="search-suggestions"
+          placeholder="Ask about the article, e.g. “how much meat is safe?”"
+          aria-label="Search the article"
+        >
+        <datalist id="search-suggestions"></datalist>
+        <button type="button" id="reset-btn">Reset</button>
+      </form>
+
+      <nav class="topic-chips" id="topic-chips" aria-label="Article topics"></nav>
+    </div>
+  </header>
+
+  <!-- Two-Column Workspace: Evidence Explorer (Left) + Original PDF (Right) -->
+  <main class="workspace">
+    <section class="evidence-pane" id="evidence-pane" aria-live="polite"></section>
+
+    <aside class="pdf-viewer" id="pdf-viewer" aria-label="Original PDF">
+      <div class="viewer-toolbar">
+        <strong>Original PDF</strong>
+        <span id="page-indicator" class="muted"></span>
+        <span class="toolbar-spacer"></span>
+        <button
+          type="button"
+          id="select-mode-btn"
+          aria-pressed="false"
+          title="Needed to drag-select on touch screens"
+        >
+          Select mode
+        </button>
+        <button type="button" id="zoom-out-btn" aria-label="Zoom out">−</button>
+        <button type="button" id="zoom-in-btn" aria-label="Zoom in">+</button>
+      </div>
+
+      <div class="pdf-scroll-container" id="pdf-scroll"></div>
+    </aside>
+  </main>
+
+  <!-- Floating Selection Action Menu -->
+  <div class="selection-popover" id="selection-popover" role="toolbar">
+    <button type="button" id="highlight-btn">Highlight</button>
+    <button type="button" id="find-support-btn">What does this support?</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,512 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f5f2;
+  --card: #ffffff;
+  --ink: #171a17;
+  --mute: #5d645d;
+  --line: #dde0da;
+  --acc: #df3899;
+  --acc-soft: #e2efe9;
+  --ref: #a9afa8;
+  --warn: #9a4d00;
+  --warn-soft: #fff0dc;
+  --hl: rgba(255, 205, 40, 0.42);
+  --mine: rgba(80, 170, 255, 0.35);
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121412;
+    --card: #1b1e1b;
+    --ink: #ecefea;
+    --mute: #a0a79f;
+    --line: #30352f;
+    --acc: #5cc2a4;
+    --acc-soft: #1e332c;
+    --ref: #5d645d;
+    --warn: #ffb45c;
+    --warn-soft: #38270f;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121412;
+  --card: #1b1e1b;
+  --ink: #ecefea;
+  --mute: #a0a79f;
+  --line: #30352f;
+  --acc: #5cc2a4;
+  --acc-soft: #1e332c;
+  --ref: #5d645d;
+  --warn: #ffb45c;
+  --warn-soft: #38270f;
+}
+
+/* ==========================================================================
+   2. Base & Reset
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: var(--acc);
+}
+
+[hidden]:not([hidden="until-found" i]) {
+  display: none !important;
+}
+
+h1 {
+  font: 600 26px/1.2 Georgia, serif;
+  margin: 0 0 4px;
+}
+
+h2 {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.muted {
+  color: var(--mute);
+  font-size: 13px;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 11px;
+}
+
+button:hover {
+  border-color: var(--acc);
+}
+
+:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   3. Header, Search & Topic Chips
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 16px;
+}
+
+.wrap {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.search-form {
+  display: flex;
+  gap: 8px;
+}
+
+#search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 15px;
+  border: 2px solid var(--acc);
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 16px;
+}
+
+.topic-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-top: 8px;
+}
+
+.topic-chips button {
+  white-space: nowrap;
+  font-size: 13px;
+  border-radius: 20px;
+}
+
+.topic-chips button[aria-pressed="true"] {
+  background: var(--acc);
+  color: var(--card);
+  border-color: var(--acc);
+}
+
+/* ==========================================================================
+   4. Main Layout & Evidence Cards
+   ========================================================================== */
+.workspace {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 12px;
+}
+
+.card.is-open {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 1px var(--acc);
+}
+
+.claim-heading {
+  font-weight: 600;
+  font-size: 15.5px;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+
+.claim-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.claim-meta button {
+  font-size: 12px;
+  padding: 2px 9px;
+}
+
+.badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--acc-soft);
+}
+
+.badge.none {
+  background: none;
+  border: 1px dashed var(--mute);
+}
+
+.badge.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-weight: 600;
+}
+
+blockquote {
+  margin: 10px 0 0;
+  padding-left: 11px;
+  border-left: 3px solid #e6b800;
+  font: 14px/1.55 Georgia, serif;
+}
+
+.fact-check-box {
+  background: var(--warn-soft);
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin-top: 10px;
+  font-size: 13.5px;
+}
+
+/* ==========================================================================
+   5. Topic Overview Tiles, Charts & Article Map
+   ========================================================================== */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.tile {
+  text-align: left;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.tile strong {
+  display: block;
+  font: 600 24px Georgia, serif;
+  color: var(--acc);
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(90px, 38%) 1fr;
+  gap: 10px;
+  align-items: center;
+  margin: 5px 0;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: default;
+}
+
+.bar-row:hover {
+  background: var(--acc-soft);
+}
+
+.bar-track {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.bar-fill {
+  height: 16px;
+  background: var(--acc);
+  border-radius: 0 4px 4px 0;
+  min-width: 2px;
+  transition: width 0.25s;
+}
+
+.bar-fill.ref {
+  background: var(--ref);
+}
+
+.bar-val {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+svg text {
+  fill: var(--ink);
+  font-size: 12px;
+}
+
+svg .axis-muted {
+  fill: var(--mute);
+  font-size: 11px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--acc);
+}
+
+.flow-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 6px 0;
+}
+
+.flow-row button {
+  font-size: 13px;
+}
+
+.flow-row .flow-label {
+  width: 84px;
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.article-map {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.map-column {
+  position: relative;
+  height: 90px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.map-column i {
+  position: absolute;
+  height: 4px;
+  background: var(--ref);
+  border-radius: 2px;
+  left: 0;
+}
+
+.map-column i.is-active {
+  background: var(--acc);
+  height: 5px;
+}
+
+/* ==========================================================================
+   6. Original PDF Viewer & User Notes
+   ========================================================================== */
+.pdf-viewer {
+  position: sticky;
+  top: 112px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 128px);
+  min-height: 420px;
+}
+
+.viewer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+  font-size: 13px;
+}
+
+.toolbar-spacer {
+  flex: 1;
+}
+
+.viewer-toolbar button {
+  padding: 3px 9px;
+  font-size: 13px;
+}
+
+.viewer-toolbar button[aria-pressed="true"] {
+  background: var(--mine);
+}
+
+.pdf-scroll-container {
+  overflow: auto;
+  flex: 1;
+  padding: 10px;
+  position: relative;
+}
+
+.pdf-page {
+  position: relative;
+  margin: 0 auto 12px;
+  background: #ffffff;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+  user-select: none;
+}
+
+.pdf-page img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+
+.pdf-page span {
+  position: absolute;
+  cursor: text;
+}
+
+.pdf-page span.claim {
+  cursor: pointer;
+}
+
+.pdf-page span.claim:hover {
+  background: rgba(243, 129, 228, 0.14);
+}
+
+.pdf-page span.mine {
+  background: var(--mine);
+}
+
+.pdf-page span.ev {
+  background: var(--hl);
+}
+
+.pdf-page span.sel {
+  background: rgba(60, 120, 255, 0.45);
+}
+
+.is-painting .pdf-page {
+  touch-action: none;
+}
+
+.selection-popover {
+  position: fixed;
+  z-index: 30;
+  display: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  padding: 6px;
+  gap: 6px;
+}
+
+#user-notes li {
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+#user-notes input {
+  width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+/* ==========================================================================
+   7. Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 850px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pdf-viewer {
+    position: static;
+    height: 75vh;
+  }
+
+  .site-header {
+    padding: 10px 16px;
+  }
+}
